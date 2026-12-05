@@ -39,6 +39,8 @@ def validate(text):
             "line must be at most %d words, got %d"
             % (MAX_WORDS, len(text.split()))
         )
+    if "\n" in text or "\r" in text:
+        raise ValueError("line must be a single line, no line breaks")
     if not text.strip():
         raise ValueError("line must not be only white space")
     if text != text.strip():
